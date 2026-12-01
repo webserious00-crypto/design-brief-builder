@@ -84,7 +84,13 @@ try {
 
 form.addEventListener("input", () => render({ save: true }));
 form.addEventListener("submit", (event) => event.preventDefault());
-form.addEventListener("reset", () => queueMicrotask(() => render({ save: true })));
+form.addEventListener("reset", (event) => {
+  event.preventDefault();
+  for (const name of Object.keys(exampleBrief)) {
+    form.elements.namedItem(name).value = "";
+  }
+  render({ save: true });
+});
 
 exampleButton.addEventListener("click", () => {
   for (const [name, value] of Object.entries(exampleBrief)) {
