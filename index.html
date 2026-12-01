@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn design project notes into a shareable Markdown brief.">
+  <title>Design Brief Builder</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <div class="accent" aria-hidden="true"></div>
+      <h1>Design Brief Builder</h1>
+      <p>Turn project notes into a brief you can share with a client or teammate.</p>
+    </header>
+
+    <div class="workspace">
+      <section class="panel" aria-labelledby="details-title">
+        <div class="panel-header">
+          <h2 id="details-title">Project details</h2>
+          <button type="button" id="example">Load example</button>
+        </div>
+        <form id="brief-form" autocomplete="off">
+          <label for="project">Project name</label>
+          <input id="project" name="project" placeholder="e.g. Launch campaign" maxlength="120">
+
+          <div class="row">
+            <div>
+              <label for="client">Client or team</label>
+              <input id="client" name="client" placeholder="e.g. Northline Studio" maxlength="120">
+            </div>
+            <div>
+              <label for="deadline">Deadline</label>
+              <input id="deadline" name="deadline" placeholder="e.g. 18 December" maxlength="80">
+            </div>
+          </div>
+
+          <label for="objective">Objective</label>
+          <textarea id="objective" name="objective" rows="2" placeholder="What should this design achieve?"></textarea>
+
+          <label for="audience">Target audience</label>
+          <textarea id="audience" name="audience" rows="2" placeholder="Who is this for, and what do they need to know?"></textarea>
+
+          <label for="deliverables">Deliverables <span>· one per line</span></label>
+          <textarea id="deliverables" name="deliverables" rows="3" placeholder="LinkedIn banner, 1584 × 396 px&#10;Launch graphic, 1080 × 1350 px"></textarea>
+
+          <label for="direction">Creative direction</label>
+          <textarea id="direction" name="direction" rows="2" placeholder="Style, brand guidelines, reference links or constraints"></textarea>
+
+          <div class="form-actions">
+            <button type="reset" id="clear">Clear fields</button>
+            <p id="draft-status">Drafts stay in this browser.</p>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel preview" aria-labelledby="preview-title">
+        <div class="panel-header">
+          <h2 id="preview-title">Markdown preview</h2>
+        </div>
+        <label class="visually-hidden" for="output">Generated Markdown brief</label>
+        <textarea id="output" class="output" readonly spellcheck="false" placeholder="Add project details to generate your brief."></textarea>
+        <div class="export-actions">
+          <button type="button" class="primary" id="copy">Copy Markdown</button>
+          <button type="button" id="download">Download .md</button>
+        </div>
+        <p id="export-status" role="status"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
